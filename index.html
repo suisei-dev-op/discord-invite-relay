@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디스코드 초대</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#1e1f22; color:#f2f3f5; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  .card { width:min(520px,92vw); background:#2b2d31; border-radius:12px; padding:28px; text-align:center; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  p { color:#b5bac1; font-size:15px; margin:0 0 20px; line-height:1.5; }
+  a.btn, button.btn { display:block; width:100%; box-sizing:border-box; margin:10px 0; padding:14px;
+         border:0; border-radius:8px; font-size:17px; font-weight:bold; text-decoration:none; cursor:pointer; }
+  .app { background:#5865f2; color:#fff; }
+  .edge { background:#3b8bd9; color:#fff; }
+  .copy { background:#4e5058; color:#fff; }
+  #addr { margin-top:14px; font-size:14px; color:#dbdee1; word-break:break-all; user-select:all; }
+  #msg { margin-top:8px; min-height:20px; font-size:14px; color:#57f287; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>디스코드 초대</h1>
+  <p>아래 단추로 디스코드 서버에 참가하세요.</p>
+  <a class="btn app" id="app" href="#">디스코드 앱으로 열기</a>
+  <a class="btn edge" id="edge" href="#">웹 브라우저(Edge)로 열기</a>
+  <button class="btn copy" id="copy" type="button">초대 주소 복사</button>
+  <div id="addr"></div>
+  <div id="msg"></div>
+</div>
+<script>
+  // ?code=초대코드 로 바꿀 수 있다. 기본값은 월드 디스코드.
+  var code = (new URLSearchParams(location.search).get("code") || "nnpn9Y2ct").replace(/[^A-Za-z0-9-]/g, "");
+  var web = "https://discord.gg/" + code;
+  document.getElementById("app").href = "discord://-/invite/" + code;
+  document.getElementById("edge").href = "microsoft-edge:" + web;
+  document.getElementById("addr").textContent = web;
+  function done(ok) { document.getElementById("msg").textContent = ok ? "복사했습니다. 디스코드에서 붙여 넣으세요." : "복사가 막혔습니다. 위 주소를 직접 입력하세요."; }
+  document.getElementById("copy").onclick = function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(web).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+  };
+  function fallback() {
+    var t = document.createElement("textarea"); t.value = web; document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); done(ok);
+  }
+</script>
+</body>
+</html>
