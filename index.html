@@ -25,8 +25,6 @@
   <p>아래 단추로 디스코드 서버에 참가하세요.</p>
   <a class="btn app" id="app" href="#">디스코드 앱으로 열기</a>
   <a class="btn edge" id="edge" href="#">웹 브라우저(Edge)로 열기</a>
-  <a class="btn edge" id="blank" href="#" target="_blank" rel="noopener">새 창에서 열기 (실험)</a>
-  <button class="btn edge" id="winopen" type="button">새 창에서 열기 2 (실험)</button>
   <button class="btn copy" id="copy" type="button">초대 주소 복사</button>
   <div id="addr"></div>
   <div id="msg"></div>
@@ -39,8 +37,6 @@
   var isWin = /Windows/i.test(navigator.userAgent);
   if (isWin) { document.getElementById("edge").href = "microsoft-edge:" + web; } else { document.getElementById("edge").style.display = "none"; }
   document.getElementById("addr").textContent = web;
-  document.getElementById("blank").href = web;
-  document.getElementById("winopen").onclick = function () { window.open(web, "_blank", "noopener"); };
   function done(ok) { document.getElementById("msg").textContent = ok ? "복사했습니다. 디스코드에서 붙여 넣으세요." : "복사가 막혔습니다. 위 주소를 직접 입력하세요."; }
   document.getElementById("copy").onclick = function () {
     if (navigator.clipboard && navigator.clipboard.writeText) {
