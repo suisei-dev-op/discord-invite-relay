@@ -37,7 +37,7 @@
   var isWin = /Windows/i.test(navigator.userAgent);
   if (isWin) { document.getElementById("edge").href = "microsoft-edge:" + web; } else { document.getElementById("edge").style.display = "none"; }
   document.getElementById("addr").textContent = web;
-  function done(ok) { document.getElementById("msg").textContent = ok ? "복사했습니다. 디스코드에서 붙여 넣으세요." : "복사가 막혔습니다. 위 주소를 직접 입력하세요."; }
+  function done(ok) { document.getElementById("msg").textContent = ok ? "복사했습니다. 웹 브라우저 주소창이나 디스코드 앱의 [＋ 서버 추가 → 서버 참가하기]에 붙여 넣으세요." : "복사가 막혔습니다. 위 주소를 직접 입력하세요."; }
   document.getElementById("copy").onclick = function () {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(web).then(function () { done(true); }, function () { fallback(); });
