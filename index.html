@@ -34,7 +34,8 @@
   var code = (new URLSearchParams(location.search).get("code") || "nnpn9Y2ct").replace(/[^A-Za-z0-9-]/g, "");
   var web = "https://discord.gg/" + code;
   document.getElementById("app").href = "discord://-/invite/" + code;
-  document.getElementById("edge").href = "microsoft-edge:" + web;
+  var isWin = /Windows/i.test(navigator.userAgent);
+  if (isWin) { document.getElementById("edge").href = "microsoft-edge:" + web; } else { document.getElementById("edge").style.display = "none"; }
   document.getElementById("addr").textContent = web;
   function done(ok) { document.getElementById("msg").textContent = ok ? "복사했습니다. 디스코드에서 붙여 넣으세요." : "복사가 막혔습니다. 위 주소를 직접 입력하세요."; }
   document.getElementById("copy").onclick = function () {
